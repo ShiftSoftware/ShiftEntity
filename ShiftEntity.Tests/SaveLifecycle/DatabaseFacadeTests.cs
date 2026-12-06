@@ -303,7 +303,9 @@ public class DatabaseFacadeTests
                     await context.SaveChangesAsync(ct);
                     seen.Add("the seeder returned");
                 })
-                .ConfigureWarnings(warnings => warnings.Ignore(RelationalEventId.PendingModelChangesWarning)));
+                // The context has no migrations: MigrateAsync is called only for its transaction and its seeder. Since EF Core 11
+                // a migration run that finds no migrations is an error by default (MigrationsNotFound), so it is ignored here too.
+                .ConfigureWarnings(warnings => warnings.Ignore(RelationalEventId.PendingModelChangesWarning, RelationalEventId.MigrationsNotFound)));
 
         seeding = true;
         await host.InScopeAsync(db => db.Database.MigrateAsync(Ct));

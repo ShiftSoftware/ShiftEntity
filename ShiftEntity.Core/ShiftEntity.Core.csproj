@@ -5,7 +5,7 @@
 	<Import Project="..\..\s\ShiftFrameworkGlobalSettings.props" Condition="Exists('..\..\s\ShiftFrameworkGlobalSettings.props')" />
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>ShiftSoftware.ShiftEntity.Core</RootNamespace>
@@ -28,12 +28,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- 10.0.11, not 10.0.10: ShiftMapper pins 10.0.11, and a direct reference below a transitive one is NU1605. -->
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.Options" Version="10.0.15" />
-		<PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
+		<PackageReference Include="libphonenumber-csharp" Version="9.0.45" />
 		<PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
-		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.0" />
 		<PackageReference Include="Microsoft.OData.Core" Version="8.4.4" />
 		<PackageReference Include="Microsoft.OData.Edm" Version="8.4.4" />
 		<PackageReference Include="ShiftSoftware.TypeAuth.Core" Version="$(TypeAuthVersion)" Condition="!Exists('..\..\TypeAuth\TypeAuth.Core\TypeAuth.Core.csproj')" />

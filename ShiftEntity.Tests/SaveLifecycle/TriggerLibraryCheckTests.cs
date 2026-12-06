@@ -12,7 +12,8 @@ namespace ShiftSoftware.ShiftEntity.Tests.SaveLifecycle;
 /// <summary>
 /// The check that stops a host that still uses EntityFrameworkCore.Triggered. The framework no longer references that
 /// library and no longer switches it on, so a trigger that is still registered would stop running without a sign.
-/// These are the only tests that reference the library, and the test project references it for them alone.
+/// The library itself is no longer referenced: these tests use a stand-in with the same names and an assembly name that
+/// starts with the library's (the project ShiftEntity.Tests.TriggerLibraryStandIn), because the check goes by that name.
 /// </summary>
 public class TriggerLibraryCheckTests : IDisposable
 {

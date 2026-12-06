@@ -5,7 +5,7 @@
 	<Import Project="..\..\s\ShiftFrameworkGlobalSettings.props" Condition="Exists('..\..\s\ShiftFrameworkGlobalSettings.props')" />
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>ShiftSoftware.ShiftEntity.Print</RootNamespace>
@@ -30,8 +30,7 @@
 	<ItemGroup>
 		<PackageReference Include="FastReport.OpenSource" Version="2027.1.0" />
 		<PackageReference Include="FastReport.OpenSource.Export.PdfSimple" Version="2027.1.0" />
-		<!--<PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.9.0" />-->
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+		<!--<PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.12.0" />-->
 	</ItemGroup>
 
 	<ItemGroup>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- A stand-in for the trigger library (EntityFrameworkCore.Triggered), for the tests of the check that stops a host
+	     that still uses it (TriggerLibraryCheckTests in ShiftEntity.Tests and in StockPlusPlus.Test). The check knows the
+	     library only by the name of the assembly a type comes from, so the assembly name must start with
+	     "EntityFrameworkCore.Triggered". The real library is no longer referenced anywhere: it does not follow new EF Core
+	     versions. Keep here only the types and the one call the tests use, with the library's names. -->
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+		<RootNamespace>EntityFrameworkCore.Triggered</RootNamespace>
+		<AssemblyName>EntityFrameworkCore.Triggered.StandIn</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+	</ItemGroup>
+
+</Project>

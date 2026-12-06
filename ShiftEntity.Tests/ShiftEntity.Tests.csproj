@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<LangVersion>latest</LangVersion>
@@ -15,24 +15,21 @@
 	<ItemGroup>
 		<!-- Drives the analyzer in-process (RepositoryConfigurationAnalyzerTests). Pinned to the version the analyzer
 		     itself compiles against. -->
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
 		<!-- FastReport brings VisualBasic transitively; keep its shared Roslyn assembly aligned with the analyzer tests. -->
-		<PackageReference Include="Microsoft.CodeAnalysis.VisualBasic" Version="5.9.0" PrivateAssets="all" />
-		<!-- Only for SaveLifecycle/TriggerLibraryCheckTests.cs: the check that stops a host that still has triggers. The
-		     framework itself no longer references this library, and nothing else here may use it. -->
-		<PackageReference Include="EntityFrameworkCore.Triggered" Version="3.2.2" />
-		<PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.15" />
+		<PackageReference Include="Microsoft.CodeAnalysis.VisualBasic" Version="5.12.0" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.AspNetCore.TestHost" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.0" />
 		<!-- Replication tests: the bookkeeping write is an ExecuteUpdate, which the in-memory provider cannot run, and the
 		     catch-up's dirty-only selection must work on SQLite hosts. -->
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<!-- CatchUpReportTests: stands in for Cosmos DB (abstract Container and Database) so one document can be refused. -->
 		<PackageReference Include="NSubstitute" Version="6.2.0" />
-		<PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
-		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+		<PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
@@ -54,6 +51,9 @@
 		<!-- Entities and a repository whose maps ShiftMapper's generator wrote, as in a host's data project. This project
 		     does not run the generator itself; the referenced project's file says why. -->
 		<ProjectReference Include="..\ShiftEntity.Tests.DataProject\ShiftEntity.Tests.DataProject.csproj" />
+		<!-- Only for SaveLifecycle/TriggerLibraryCheckTests.cs: a stand-in for the trigger library, which the check that
+		     stops a host that still has triggers recognises by its assembly name. Nothing else here may use it. -->
+		<ProjectReference Include="..\ShiftEntity.Tests.TriggerLibraryStandIn\ShiftEntity.Tests.TriggerLibraryStandIn.csproj" />
 	</ItemGroup>
 
 </Project>
