@@ -13,7 +13,8 @@ namespace ShiftSoftware.ShiftEntity.Web.Endpoints;
 /// Minimal-API counterpart of the controller pipeline's
 /// <c>InvalidModelStateResponseFactory</c> (wired up in
 /// <c>IMvcBuilderExtensions.AddShiftEntityWeb</c>). Runs DataAnnotations validation on
-/// every non-null <see cref="ShiftEntityViewAndUpsertDTO"/> argument of the endpoint
+/// every non-null <see cref="IShiftEntityValidatable"/> argument of the endpoint (every
+/// <see cref="ShiftEntityViewAndUpsertDTO"/>, and any other request type that opts in)
 /// and, on failure, short-circuits with the exact same <see cref="ShiftEntityResponse{T}"/>
 /// body the MVC factory produces — so clients see byte-compatible responses whether
 /// they hit the controller path or the minimal API path.
@@ -24,7 +25,7 @@ public sealed class ShiftEntityValidationEndpointFilter : IEndpointFilter
     {
         foreach (var arg in context.Arguments)
         {
-            if (arg is not ShiftEntityViewAndUpsertDTO dto)
+            if (arg is not IShiftEntityValidatable dto)
                 continue;
 
             var validationContext = new ValidationContext(dto, context.HttpContext.RequestServices, null);

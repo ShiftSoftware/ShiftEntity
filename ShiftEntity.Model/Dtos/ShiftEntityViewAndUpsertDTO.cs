@@ -1,9 +1,10 @@
 ﻿using ShiftSoftware.ShiftEntity.Model.HashIds;
+using ShiftSoftware.ShiftEntity.Model.Validation;
 using System.ComponentModel.DataAnnotations;
 
 namespace ShiftSoftware.ShiftEntity.Model.Dtos;
 
-public abstract class ShiftEntityViewAndUpsertDTO : ShiftEntityDTOBase
+public abstract class ShiftEntityViewAndUpsertDTO : ShiftEntityDTOBase, IShiftEntityValidatable
 {
 
     [DataType(DataType.DateTime)]
