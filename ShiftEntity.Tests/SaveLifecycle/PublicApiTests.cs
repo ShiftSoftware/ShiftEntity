@@ -209,9 +209,12 @@ public class PublicApiTests
         // before it existed still loads.
         Has(typeof(IModelBuildingContributor),
             "void Configure(ModelBuilder)",
+            "void Configure(ModelBuilder, ShiftDbContext)",
             "void ConfigureSaveHandlers(SaveHandlerSet)");
 
         Assert.False(typeof(IModelBuildingContributor).GetMethod(nameof(IModelBuildingContributor.ConfigureSaveHandlers))!.IsAbstract);
+        Assert.False(typeof(IModelBuildingContributor).GetMethod(
+            nameof(IModelBuildingContributor.Configure), [typeof(ModelBuilder), typeof(ShiftDbContext)])!.IsAbstract);
 
         // The host: two methods, in the namespace of the framework's other registrations.
         var registrations = Framework.SelectMany(assembly => assembly.GetExportedTypes())

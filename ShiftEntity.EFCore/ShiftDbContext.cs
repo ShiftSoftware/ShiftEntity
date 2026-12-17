@@ -62,7 +62,7 @@ public abstract partial class ShiftDbContext : DbContext
         {
             foreach (var contributor in contributors)
             {
-                contributor.Configure(modelBuilder);
+                contributor.Configure(modelBuilder, this);
             }
         }
 
