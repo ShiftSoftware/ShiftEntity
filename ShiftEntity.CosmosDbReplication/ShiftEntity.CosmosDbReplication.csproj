@@ -28,7 +28,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Azure.Cosmos" Version="3.64.0" />
+		<PackageReference Include="Microsoft.Azure.Cosmos" Version="3.65.0" />
 		<!-- ShiftMapper is the fallback both pipelines map through when a Replicate / UpdateReference /
 		     UpdatePropertyReference call passes no mapping delegate (see ReplicationMapper.cs). Runtime library only:
 		     this project declares no maps of its own, so it has no use for the generator the package also carries.

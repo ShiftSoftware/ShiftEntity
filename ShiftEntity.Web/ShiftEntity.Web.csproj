@@ -44,12 +44,12 @@
 
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
 		<!-- The patched version (GHSA-jhxf-6qff-p2jg). Microsoft.IdentityModel.Tokens still asks for 10.0.2. Remove this once it asks for 10.0.16 or later. -->
 		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
-		<PackageReference Include="Microsoft.Azure.Cosmos" Version="3.64.0" />
-		<PackageReference Include="Microsoft.AspNetCore.OData" Version="9.5.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Azure.Cosmos" Version="3.65.0" />
+		<PackageReference Include="Microsoft.AspNetCore.OData" Version="9.7.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
 		<PackageReference Include="Microsoft.OData.Client" Version="8.4.4" />
 		<PackageReference Include="ShiftSoftware.TypeAuth.AspNetCore" Version="$(TypeAuthVersion)" Condition="!Exists('..\..\TypeAuth\TypeAuth.AspNetCore\TypeAuth.AspNetCore.csproj')" />
 		<PackageReference Include="ShiftSoftware.ShiftIdentity.Core" Version="$(ShiftFrameworkVersion)" Condition="!Exists('..\..\ShiftIdentity\ShiftIdentity.Core\ShiftIdentity.Core.csproj')" />
