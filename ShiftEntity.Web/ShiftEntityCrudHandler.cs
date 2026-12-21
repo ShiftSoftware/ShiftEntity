@@ -579,6 +579,29 @@ public class ShiftEntityCrudHandler<Repository, Entity, ListDTO, ViewAndUpsertDT
 
     // ---- Selection helpers (bulk operations) ----
 
+    // Every GetSelected… method calls this before it loads a row, so the selection a data grid action takes is limited
+    // by GeneralActionTree.DataGridBulkActionLimit, with no opt-out. The count comes from the database and never from
+    // SelectStateDTO.Count, which is the browser's own number when all rows are selected. It returns the limit, so the
+    // caller can check the loaded rows too (EnsureLoadedWithinLimit).
+    private static async Task<int> EnsureBulkActionLimitAsync<TRow>(HttpContext httpContext, IQueryable<TRow> rows)
+    {
+        var limit = httpContext.RequestServices.GetRequiredService<ITypeAuthService>().GetDataGridBulkActionLimit();
+        var count = await rows.CountAsync();
+
+        if (count > limit)
+            throw new DataGridBulkActionLimitException(count, limit);
+
+        return limit;
+    }
+
+    // The count and the load are two queries. With "select all", rows another request adds between them would be loaded
+    // too, so the loaded rows are checked again before they are returned.
+    private static void EnsureLoadedWithinLimit(int loaded, int limit)
+    {
+        if (loaded > limit)
+            throw new DataGridBulkActionLimitException(loaded, limit);
+    }
+
     private async Task<IQueryable<Entity>> GetQueryForSelectionAsync(
         HttpContext httpContext,
         bool disableDefaultDataLevelAccess,
@@ -615,7 +638,11 @@ public class ShiftEntityCrudHandler<Repository, Entity, ListDTO, ViewAndUpsertDT
             if (selectedIds is not null)
                 odataList = odataList.Where(x => selectedIds.Contains(x.ID));
 
+            var limit = await EnsureBulkActionLimitAsync(httpContext, odataList);
+
             var selected = await odataList.ToListAsync();
+            EnsureLoadedWithinLimit(selected.Count, limit);
+
             if (PiiDtoProtector.HasProtectedMembers(typeof(ListDTO)))
             {
                 var protector = httpContext.RequestServices.GetRequiredService<PiiDtoProtector>();
@@ -674,7 +701,11 @@ public class ShiftEntityCrudHandler<Repository, Entity, ListDTO, ViewAndUpsertDT
 
                 odataList = rebuiltOptions.Filter.ApplyTo(odataList, new ODataQuerySettings()) as IQueryable<ListDTO>;
 
+                var limit = await EnsureBulkActionLimitAsync(httpContext, odataList!);
+
                 var selected = await odataList!.ToListAsync();
+                EnsureLoadedWithinLimit(selected.Count, limit);
+
                 if (PiiDtoProtector.HasProtectedMembers(typeof(ListDTO)))
                 {
                     var protector = httpContext.RequestServices.GetRequiredService<PiiDtoProtector>();
@@ -721,9 +752,11 @@ public class ShiftEntityCrudHandler<Repository, Entity, ListDTO, ViewAndUpsertDT
         bool disableGlobalFilters = false)
     {
         var query = await GetQueryForSelectionAsync(httpContext, disableDefaultDataLevelAccess, disableGlobalFilters);
+        int? limit = null;
 
         if (oDataQueryOptions.Filter is not null)
         {
+            // The limit is checked in here. The entities are then loaded by the IDs of those rows, so they can't be more.
             var listDTOData = await GetSelectedListDTOsAsync(
                 httpContext,
                 oDataQueryOptions,
@@ -734,11 +767,17 @@ public class ShiftEntityCrudHandler<Repository, Entity, ListDTO, ViewAndUpsertDT
 
             query = query.Where(x => filteredIds.Contains(x.ID));
         }
+        else
+        {
+            limit = await EnsureBulkActionLimitAsync(httpContext, query);
+        }
 
-        if (query != null)
-            return await query.ToListAsync();
+        var selected = await query.ToListAsync();
 
-        return new List<Entity>();
+        if (limit is not null)
+            EnsureLoadedWithinLimit(selected.Count, limit.Value);
+
+        return selected;
     }
 
     public async Task<List<Entity>> GetSelectedEntitiesAsync(
@@ -764,7 +803,12 @@ public class ShiftEntityCrudHandler<Repository, Entity, ListDTO, ViewAndUpsertDT
             query = query.Where(x => longIds.Contains(x.ID));
         }
 
-        return await query.ToListAsync();
+        var limit = await EnsureBulkActionLimitAsync(httpContext, query);
+
+        var selected = await query.ToListAsync();
+        EnsureLoadedWithinLimit(selected.Count, limit);
+
+        return selected;
     }
 
     private static ODataQueryOptions<ListDTO> BuildODataQueryOptionsFromFilter(HttpContext httpContext, string filter)

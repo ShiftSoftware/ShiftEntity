@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 
 namespace ShiftSoftware.ShiftEntity.Web;
 
+[DataGridBulkActionLimitExceptionFilter]
 public class ShiftEntityControllerBase<Repository, Entity, ListDTO, ViewAndUpsertDTO> : ControllerBase
     where Repository : IShiftRepositoryAsync<Entity, ListDTO, ViewAndUpsertDTO>
     where Entity : ShiftEntity<Entity>, new()
